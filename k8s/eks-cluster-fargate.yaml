@@ -1,0 +1,60 @@
+# apiVersion: eksctl.io/v1alpha5
+# kind: ClusterConfig
+
+# metadata:
+#   name: my-eks-cluster
+#   region: ap-south-1
+#   version: "1.30"
+
+# iam:
+#   withOIDC: true
+
+# vpc:
+#   id: "vpc-00dbc7018382e4536"
+#   subnets:
+#     private:
+#       ap-south-1a:
+#         id: "subnet-0bd2ad7620e43cc51"
+#       ap-south-1b:
+#         id: "subnet-02b2fc3019ed7b502"
+#     public:
+#       ap-south-1a:
+#         id: "subnet-062dff68f4c359dde"
+#       ap-south-1c:
+#         id: "subnet-0a90d73ade8c92892"
+
+# fargateProfiles:
+#   - name: app-fargate-profile
+#     selectors:
+#       - namespace: app-ns
+#         labels:
+#           app: my-app
+
+# cloudWatch:
+#   clusterLogging:
+#     enableTypes: ["audit", "authenticator", "controllerManager", "scheduler"]
+
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: my-eks-cluster
+  region: ap-south-1
+  version: "1.30"
+
+iam:
+  withOIDC: true
+
+# ❌ Removed the vpc block so EKS will auto-create a new VPC
+
+fargateProfiles:
+  - name: app-fargate-profile
+    selectors:
+      - namespace: app-ns
+        labels:
+          app: my-app
+
+cloudWatch:
+  clusterLogging:
+    enableTypes: ["audit", "authenticator", "controllerManager", "scheduler"]
+

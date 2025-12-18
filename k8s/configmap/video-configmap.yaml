@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: video-config
+  namespace: app-ns
+data:
+  DB_HOST: "abs-database.clgqs0yyef32.ap-south-1.rds.amazonaws.com"
+  DB_NAME: "video_streaming"
+  DB_PORT: "3306"
+  PORT: "7002"
+  AWS_REGION: "ap-south-1"
+  OUTPUT_BUCKET: "metadata-bucket-abs"

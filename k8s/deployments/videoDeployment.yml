@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: video-deployment
+  namespace: app-ns
+  labels:
+    app: my-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: my-app   # Must match pod template selectors
+  template:
+    metadata:
+      labels:
+        app: my-app # Must match Fargate profile label
+    spec:
+      serviceAccountName: videoserviceaccount # IRSA for S3 access
+      containers:
+        - name: video-container
+          image: 488435279243.dkr.ecr.ap-south-1.amazonaws.com/video-service:latest
+          ports:
+            - containerPort: 7002
+          envFrom:
+            - configMapRef:
+                name: video-config
+            - secretRef:
+                name: video-secret

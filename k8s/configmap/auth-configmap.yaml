@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: auth-config
+  namespace: app-ns
+data:
+  AWS_REGION: "ap-south-1"
+  COGNITO_USER_POOL_ID: "ap-south-1_qKcw6eBTq"
+  COGNITO_WEB_CLIENT_ID: "64sqhtqbq2au0l0kjhnv53to4t"
+  COGNITO_MOBILE_CLIENT_ID: "5h9ucjf6uc2dsd6fjeg2ij10n2"
+  PORT: "8083"

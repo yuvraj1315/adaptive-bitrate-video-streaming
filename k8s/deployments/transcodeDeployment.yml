@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: transcoding-deployment
+  namespace: app-ns
+  labels:
+    app: my-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-app
+  template:
+    metadata:
+      labels:
+        app: my-app
+    spec:
+      serviceAccountName: videoserviceaccount  # IRSA for SQS + S3
+      containers:
+        - name: transcoding-container
+          image: 488435279243.dkr.ecr.ap-south-1.amazonaws.com/transcode-service:latest
+          envFrom:
+            - configMapRef:
+                name: transcode-config
+            - secretRef:
+                name: transcode-secret

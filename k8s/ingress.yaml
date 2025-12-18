@@ -1,0 +1,98 @@
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   name: app-ingress
+#   namespace: app-ns
+#   annotations:
+#     kubernetes.io/ingress.class: alb
+#     alb.ingress.kubernetes.io/scheme: internet-facing
+
+#     # Authentication call
+#     nginx.ingress.kubernetes.io/auth-url: "http://auth-service.app-ns.svc.cluster.local:8083/validate"
+#     nginx.ingress.kubernetes.io/auth-method: GET
+
+#     # Forward user identity headers from auth to backend services
+#     nginx.ingress.kubernetes.io/auth-response-headers: X-User-Sub, X-User-Email
+
+#     # Remove body from auth request
+#     nginx.ingress.kubernetes.io/auth-snippet: |
+#       proxy_set_header Content-Length "";
+
+# spec:
+#   rules:
+#     - http:
+#         paths:
+#           # User service
+#           - path: /users
+#             pathType: Prefix
+#             backend:
+#               service:
+#                 name: user-service
+#                 port:
+#                   number: 7001
+
+#           # Video service
+#           - path: /videos
+#             pathType: Prefix
+#             backend:
+#               service:
+#                 name: video-service
+#                 port:
+#                   number: 7002
+
+#           # Auth service (must be accessible directly too)
+#           - path: /auth
+#             pathType: Prefix
+#             backend:
+#               service:
+#                 name: auth-service
+#                 port:
+#                   number: 8083
+
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-ingress
+  namespace: app-ns
+  annotations:
+    # kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    
+    # 🔐 Enable JWT validation in ALB using Cognito
+    # alb.ingress.kubernetes.io/auth-type: jwt
+    # alb.ingress.kubernetes.io/auth-idp-cognito: '{"userPoolArn":"arn:aws:cognito-idp:ap-south-1:488435279243:userpool/ap-south-1_qKcw6eBTq","userPoolClientId":"64sqhtqbq2au0l0kjhnv53to4t"}'
+    # alb.ingress.kubernetes.io/auth-on-unauthenticated-request: deny
+    # alb.ingress.kubernetes.io/auth-scope: "openid email"
+    # alb.ingress.kubernetes.io/auth-session-cookie: "AWSELBAuthSessionCookie"
+
+spec:
+  ingressClassName: alb
+  rules:
+    - http:
+        paths:
+          - path: /users
+            pathType: Prefix
+            backend:
+              service:
+                name: user-service
+                port:
+                  number: 80
+
+          - path: /videos
+            pathType: Prefix
+            backend:
+              service:
+                name: video-service
+                port:
+                  number: 80
+
+          # - path: /auth
+          #   pathType: Prefix
+          #   backend:
+          #     service:
+          #       name: auth-service
+          #       port:
+          #         number: 8083
+

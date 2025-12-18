@@ -1,0 +1,10 @@
+# Ignore all .env files in repo
+.env
+*/.env
+
+node_modules/
+**/node_modules/
+
+transcoding-service/outputs/
+
+

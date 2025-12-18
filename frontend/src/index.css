@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* Prevent Video.js from stretching the video height */
+.custom-video video,
+.vjs-fluid:not(.vjs-audio-only-mode),
+.video-js.vjs-9-16:not(.vjs-audio-only-mode),
+.vjs_video_671-dimensions.vjs-fluid:not(.vjs-audio-only-mode) {
+padding: 0 !important;
+}
+
+.vjs-9-16 {
+width: 507px !important; /* Adjust as needed /
+height: 321px !important; / Adjust as needed */
+}

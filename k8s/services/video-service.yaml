@@ -1,0 +1,27 @@
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: video-service
+#   namespace: app-ns
+# spec:
+#   selector:
+#     app: my-app
+#   ports:
+#     - name: http
+#       port: 80        # Service port inside cluster
+#       targetPort: 7002  # Container port where app listens
+#   type: ClusterIP       # Keeps service internal (can change to LoadBalancer if needed)
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: video-service
+  namespace: app-ns
+spec:
+  type: LoadBalancer
+  selector:
+    app: my-app
+  ports:
+    - port: 80
+      targetPort: 7002
